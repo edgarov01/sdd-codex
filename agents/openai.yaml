@@ -1,0 +1,4 @@
+interface:
+  display_name: "SDD"
+  short_description: "Desarrollo guiado por especificaciones trazables"
+  default_prompt: "Usa $sdd para definir y ejecutar esta funcionalidad mediante spec, plan, tareas y verificación trazable."

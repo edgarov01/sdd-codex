@@ -1,0 +1,6 @@
+# Nunca entran claves: van en variables de entorno y se leen desde ahi.
+# specs/ NO se excluye jamas: es el canon y es lo que mas historial necesita.
+.env
+.env.*
+*.key
+*.pem

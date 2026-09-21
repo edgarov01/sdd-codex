@@ -1,0 +1,18 @@
+{
+  "rubrica_id": "sdd-verificabilidad-rf-2026-09-19-v1",
+  "modelo": "jev-latest",
+  "timeout_por_peticion_segundos": 60,
+  "umbrales": {
+    "no_verificable": 0.5,
+    "confianza_aviso": 0.6
+  },
+  "no_vigente": ["descartad", "retirad", "sustituid", "reemplazad", "derogad", "anulad", "obsolet"],
+  "pregunta": {
+    "instrucciones": "Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.",
+    "niveles": [
+      "Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.",
+      "Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.",
+      "Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable."
+    ]
+  }
+}
