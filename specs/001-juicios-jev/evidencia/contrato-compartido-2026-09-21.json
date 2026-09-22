@@ -1,0 +1,617 @@
+﻿{
+    "fecha":  "2026-09-21T20:15:56.4904941-05:00",
+    "powershell":  [
+                       {
+                           "ejecutable":  "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                           "version":  "5.1.26100.9444"
+                       },
+                       {
+                           "ejecutable":  "C:\\Users\\edgar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+                           "version":  "7.6.5"
+                       }
+                   ],
+    "cwd":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\cwd-ajeno",
+    "casos":  [
+                  {
+                      "escenario":  "validador-home-compartido",
+                      "motor":  "python",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\scripts\\validate_sdd.py",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "no aplica: resolver de validador sin clave ni red"
+                  },
+                  {
+                      "escenario":  "home-compartido-y-cobertura",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "home-compartido-y-cobertura",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "validador-sdd-home-completo-con-acento",
+                      "motor":  "python",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\scripts\\validate_sdd.py",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "no aplica: resolver de validador sin clave ni red"
+                  },
+                  {
+                      "escenario":  "sdd-home-completo-con-acento",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "sdd-home-completo-con-acento",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "validador-parcial-solo-validador",
+                      "motor":  "python",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-validator\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-validator\\scripts\\validate_sdd.py",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "no aplica: resolver de validador sin clave ni red"
+                  },
+                  {
+                      "escenario":  "parcial-solo-validador",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "parcial-solo-validador",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "validador-parcial-solo-rubrica",
+                      "motor":  "python",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\scripts\\validate_sdd.py",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "no aplica: resolver de validador sin clave ni red"
+                  },
+                  {
+                      "escenario":  "parcial-solo-rubrica",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "parcial-solo-rubrica",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:relative",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:relative",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:C:relative",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:C:relative",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:\\relative",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:\\relative",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:~\\relative",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ruta-no-absoluta:~\\relative",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-antes-de-fuente",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "validador-respaldo-local",
+                      "motor":  "python",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\scripts\\validate_sdd.py",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "no aplica: resolver de validador sin clave ni red"
+                  },
+                  {
+                      "escenario":  "respaldo-local",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "fuente_real":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "respaldo-local",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "fuente_real":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "validador-ausencia-total",
+                      "motor":  "python",
+                      "fuente_esperada":  "error-con-rutas-enumeradas",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "no aplica: resolver de validador sin clave ni red"
+                  },
+                  {
+                      "escenario":  "ausencia-total",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-con-rutas-enumeradas",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "ausencia-total",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-con-rutas-enumeradas",
+                      "fuente_real":  "",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-iguales",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-iguales",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-timeout-en-conflicto",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-de-colision",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-conflict.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-timeout-en-conflicto",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-de-colision",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-conflict.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-timeout-fraccional",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-de-colision",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-fraction-conflict.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-timeout-fraccional",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-de-colision",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-fraction-conflict.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-confianza-en-conflicto",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-de-colision",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\confidence-conflict.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "aliases-confianza-en-conflicto",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-de-colision",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\confidence-conflict.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "alias-no-numerico",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-number.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "alias-no-numerico",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-number.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "umbral-no-numerico",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "error-json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-threshold.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "umbral-no-numerico",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "error-json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-threshold.json",
+                      "resultado":  "PASA",
+                      "codigo":  2,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "flujo SoloExtraer; mocks dinamicos compartido/local"
+                  },
+                  {
+                      "escenario":  "offline-mock:verificabilidad-rf.json",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "mocks dinamicos fallan al leer clave o invocar red"
+                  },
+                  {
+                      "escenario":  "offline-mock:juicios-typesafe.md",
+                      "motor":  "powershell.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "fuente_real":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "mocks dinamicos fallan al leer clave o invocar red"
+                  },
+                  {
+                      "escenario":  "offline-mock:verificabilidad-rf.json",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "mocks dinamicos fallan al leer clave o invocar red"
+                  },
+                  {
+                      "escenario":  "offline-mock:juicios-typesafe.md",
+                      "motor":  "pwsh.exe",
+                      "fuente_esperada":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "fuente_real":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                      "resultado":  "PASA",
+                      "codigo":  0,
+                      "lectura_clave":  false,
+                      "invocacion_red":  false,
+                      "prueba_offline":  "mocks dinamicos fallan al leer clave o invocar red"
+                  }
+              ],
+    "artefactos":  {
+                       "validador_compartido":  {
+                                                    "ruta":  "C:\\Users\\edgar\\.sdd\\scripts\\validate_sdd.py",
+                                                    "sha256":  "5829132B9F840C56040713633F841E592202B8150CC674D8D9658A44BC914BA6"
+                                                },
+                       "validador_local":  {
+                                               "ruta":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\scripts\\validate_sdd.py",
+                                               "sha256":  "5829132B9F840C56040713633F841E592202B8150CC674D8D9658A44BC914BA6"
+                                           },
+                       "rubrica_compartida":  {
+                                                  "ruta":  "C:\\Users\\edgar\\.sdd\\rubrica\\verificabilidad-rf.json",
+                                                  "sha256":  "2EAFB42AA44C43DA1C091A79E67D6FF714625AB089ADADB81AD9BFD9D0824288"
+                                              },
+                       "rubrica_local":  {
+                                             "ruta":  "C:\\Users\\edgar\\.codex\\skills\\sdd\\references\\juicios-typesafe.md",
+                                             "sha256":  "4A514DFE0DBAFEF50569712FF61618F7985E22C5D00DEBC1F40BF1E9ECAF9797"
+                                         }
+                   },
+    "rubricas_originales":  {
+                                "iguales":  true,
+                                "compartida":  {
+                                                   "rubrica_id":  "sdd-verificabilidad-rf-2026-09-20-v1",
+                                                   "modelo":  "jev-latest",
+                                                   "plazo_segundos":  60,
+                                                   "umbrales":  {
+                                                                    "no_verificable":  0.5,
+                                                                    "confianza":  0.6
+                                                                },
+                                                   "no_vigente":  [
+                                                                      "descartad",
+                                                                      "retirad",
+                                                                      "sustituid",
+                                                                      "reemplazad",
+                                                                      "derogad",
+                                                                      "anulad",
+                                                                      "obsolet"
+                                                                  ],
+                                                   "pregunta":  {
+                                                                    "instrucciones":  "Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.",
+                                                                    "niveles":  [
+                                                                                    "Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.",
+                                                                                    "Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.",
+                                                                                    "Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable."
+                                                                                ]
+                                                                }
+                                               },
+                                "local":  {
+                                              "rubrica_id":  "sdd-verificabilidad-rf-2026-09-20-v1",
+                                              "modelo":  "jev-latest",
+                                              "plazo_segundos":  60,
+                                              "umbrales":  {
+                                                               "no_verificable":  0.5,
+                                                               "confianza":  0.6
+                                                           },
+                                              "no_vigente":  [
+                                                                 "descartad",
+                                                                 "retirad",
+                                                                 "sustituid",
+                                                                 "reemplazad",
+                                                                 "derogad",
+                                                                 "anulad",
+                                                                 "obsolet"
+                                                             ],
+                                              "pregunta":  {
+                                                               "instrucciones":  "Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.",
+                                                               "niveles":  [
+                                                                               "Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.",
+                                                                               "Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.",
+                                                                               "Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable."
+                                                                           ]
+                                                           }
+                                          }
+                            },
+    "configuracion_normalizada":  {
+                                      "compartida_por_motor":  {
+                                                                   "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe":  "{\"modelo\":\"jev-latest\",\"timeout_por_peticion_segundos\":60,\"umbrales\":{\"no_verificable\":0.5,\"confianza_aviso\":0.6},\"no_vigente\":[\"descartad\",\"retirad\",\"sustituid\",\"reemplazad\",\"derogad\",\"anulad\",\"obsolet\"],\"pregunta\":{\"instrucciones\":\"Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.\",\"niveles\":[\"Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.\",\"Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.\",\"Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable.\"]}}",
+                                                                   "C:\\Users\\edgar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe":  "{\"modelo\":\"jev-latest\",\"timeout_por_peticion_segundos\":60,\"umbrales\":{\"no_verificable\":0.5,\"confianza_aviso\":0.6},\"no_vigente\":[\"descartad\",\"retirad\",\"sustituid\",\"reemplazad\",\"derogad\",\"anulad\",\"obsolet\"],\"pregunta\":{\"instrucciones\":\"Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.\",\"niveles\":[\"Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.\",\"Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.\",\"Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable.\"]}}"
+                                                               },
+                                      "local_por_motor":  {
+                                                              "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe":  "{\"modelo\":\"jev-latest\",\"timeout_por_peticion_segundos\":60,\"umbrales\":{\"no_verificable\":0.5,\"confianza_aviso\":0.6},\"no_vigente\":[\"descartad\",\"retirad\",\"sustituid\",\"reemplazad\",\"derogad\",\"anulad\",\"obsolet\"],\"pregunta\":{\"instrucciones\":\"Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.\",\"niveles\":[\"Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.\",\"Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.\",\"Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable.\"]}}",
+                                                              "C:\\Users\\edgar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe":  "{\"modelo\":\"jev-latest\",\"timeout_por_peticion_segundos\":60,\"umbrales\":{\"no_verificable\":0.5,\"confianza_aviso\":0.6},\"no_vigente\":[\"descartad\",\"retirad\",\"sustituid\",\"reemplazad\",\"derogad\",\"anulad\",\"obsolet\"],\"pregunta\":{\"instrucciones\":\"Hasta que punto el requisito de software en `CAMPO` describe algo que alguien puede comprobar observando el sistema funcionando, en lugar de solo opinar si se cumple.\",\"niveles\":[\"Solo se puede opinar sobre si se cumple. Pide mejorar, gestionar, manejar, controlar o integrar algo, sin decir que sera cierto del sistema cuando este hecho.\",\"Afirma algo que deberia ser cierto, pero no de forma que otra persona pueda comprobarlo sin decidir por su cuenta que cuenta como cumplido.\",\"Describe una observacion concreta que alguien puede hacer sobre el sistema funcionando, con los valores, limites o comportamientos que la hacen comprobable.\"]}}"
+                                                          }
+                                  },
+    "cobertura_por_motor":  {
+                                "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe":  {
+                                                                                                       "detectados":  [
+                                                                                                                          "RF-001",
+                                                                                                                          "RF-002",
+                                                                                                                          "RF-003",
+                                                                                                                          "RF-004",
+                                                                                                                          "RF-005",
+                                                                                                                          "RF-006",
+                                                                                                                          "RF-007",
+                                                                                                                          "RF-008",
+                                                                                                                          "RF-009",
+                                                                                                                          "RF-010"
+                                                                                                                      ],
+                                                                                                       "enviados":  [
+
+                                                                                                                    ],
+                                                                                                       "juzgados":  [
+
+                                                                                                                    ],
+                                                                                                       "fallidos":  [
+
+                                                                                                                    ]
+                                                                                                   },
+                                "C:\\Users\\edgar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe":  {
+                                                                                                                                                    "detectados":  [
+                                                                                                                                                                       "RF-001",
+                                                                                                                                                                       "RF-002",
+                                                                                                                                                                       "RF-003",
+                                                                                                                                                                       "RF-004",
+                                                                                                                                                                       "RF-005",
+                                                                                                                                                                       "RF-006",
+                                                                                                                                                                       "RF-007",
+                                                                                                                                                                       "RF-008",
+                                                                                                                                                                       "RF-009",
+                                                                                                                                                                       "RF-010"
+                                                                                                                                                                   ],
+                                                                                                                                                    "enviados":  [
+
+                                                                                                                                                                 ],
+                                                                                                                                                    "juzgados":  [
+
+                                                                                                                                                                 ],
+                                                                                                                                                    "fallidos":  [
+
+                                                                                                                                                                 ]
+                                                                                                                                                }
+                            },
+    "quick_validate":  {
+                           "codigo":  0,
+                           "resultado":  "Skill is valid!"
+                       },
+    "validador_estricto":  {
+                               "codigo":  0,
+                               "resultado":  "SDD: 1 componentes, 0 errores, 0 advertencias\r\nSDD validator: C:\\Users\\edgar\\.sdd\\scripts\\validate_sdd.py"
+                           }
+}

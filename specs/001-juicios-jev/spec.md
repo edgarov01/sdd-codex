@@ -37,7 +37,7 @@ El componente también separa dos controles distintos: el protocolo JEV semánti
 
 | ID | Requisito | Estado |
 |---|---|---|
-| RNF-001 | El bloque `sdd-verificabilidad-rf-2026-09-19-v1` de `references/juicios-typesafe.md` es JSON-equivalente a `evidencia/rubrica-typesafe-v1.json`, incluida la pregunta, los tres niveles y los umbrales `no_verificable: 0.5` y `confianza_aviso: 0.6`. | Implementado |
+| RNF-001 | El bloque `sdd-verificabilidad-rf-2026-09-19-v1` de `references/juicios-typesafe.md` es JSON-equivalente a `evidencia/rubrica-typesafe-v1.json`, incluida la pregunta, los tres niveles y los umbrales `no_verificable: 0.5` y `confianza_aviso: 0.6`. | Sustituido por RNF-004; evidencia histórica conservada |
 | RNF-002 | Sin `TYPESAFE_API_KEY` y sin invocar servicios externos, `scripts/juzgar.ps1 -SoloExtraer` completa la extracción; el cribado queda opcional y `references/jev.md` ordena ejecutar JEV como pasada separada en la instancia disponible, declarando si no hubo independencia. | Implementado |
 | RNF-003 | La corrección conserva estas adaptaciones de Codex: referencias agrupadas en `methodology.md` y `templates.md`, roles Astra/Sol y el validador `scripts/validate_sdd.py`. | Implementado |
 
@@ -84,3 +84,59 @@ El componente también separa dos controles distintos: el protocolo JEV semánti
 | Pregunta | Cuándo se resuelve |
 |---|---|
 | ¿La revisión adversarial amplia debe convertirse en una puerta separada de JEV en Codex? | Cuando exista una medición reproducible y un mecanismo disponible en este runtime. |
+
+## Enmienda E-001-001 — Contrato SDD compartido en `SDD_HOME`
+
+- **Estado:** Implementada
+- **Aprobada:** 2026-09-21 (usuario de la sesión)
+- **JEV:** 2026-09-21 — aislado, conjunto y de evidencia; 12 PASA, 0 REVISAR, 0 BLOQUEA en cada pasada. Puertas operativa y de evidencia superadas. Invocación `/root/jev_sdd_shared_contract`; modelo configurado `gpt-6-astra`; independencia de instancia: sí; independencia de linaje: no.
+- **Evidencia:** el 2026-09-21 existe `C:\Users\edgar\.sdd\README.md`, el validador compartido tiene el mismo SHA-256 que `scripts/validate_sdd.py` (`5829132B9F840C56040713633F841E592202B8150CC674D8D9658A44BC914BA6`) y la rúbrica compartida es JSON puro con `rubrica_id=sdd-verificabilidad-rf-2026-09-20-v1`.
+- **Causa:** la rúbrica y el validador son contratos capaces de producir veredictos comparables entre adaptadores. Mantenerlos solo dentro de una skill crea dependencias implícitas y permite divergencia silenciosa.
+
+### Requisitos nuevos
+
+| ID | Requisito nuevo | Estado |
+|---|---|---|
+| RF-008 | Para cada artefacto, la skill comprueba en orden `<SDD_HOME>/scripts/validate_sdd.py` o `<SDD_HOME>/rubrica/verificabilidad-rf.json`, `~/.sdd/<misma ruta relativa>` y su respaldo local `scripts/validate_sdd.py` o `references/juicios-typesafe.md`; selecciona el primer archivo existente. `SDD_HOME` vacío se trata como ausente y un valor no absoluto es un error de configuración, independiente del directorio de trabajo. Si no encuentra un artefacto, informa qué falta y todas las rutas absolutas comprobadas. | Implementado |
+| RF-009 | `scripts/juzgar.ps1` acepta como fuente primaria el JSON puro `rubrica/verificabilidad-rf.json` del directorio SDD resuelto y conserva compatibilidad de respaldo con el bloque JSON de `references/juicios-typesafe.md`. Normaliza `plazo_segundos` o `timeout_por_peticion_segundos` como `timeout_por_peticion_segundos`, y `umbrales.confianza` o `umbrales.confianza_aviso` como `confianza_aviso`. Si aparecen ambos aliases de un campo, acepta valores iguales y rechaza valores diferentes con un error que nombra la colisión. | Implementado |
+| RF-010 | La salida de `scripts/juzgar.ps1` identifica la ruta de la rúbrica realmente usada y conserva el `rubrica_id` leído de esa fuente; ninguna copia o alias local reemplaza esos valores en la evidencia. | Implementado |
+
+### Requisitos no funcionales nuevos
+
+| ID | Requisito nuevo | Estado |
+|---|---|---|
+| RNF-004 | La migración conserva `scripts/validate_sdd.py` y `references/juicios-typesafe.md` como respaldos locales mientras la spec vigente los exija. La copia local de la rúbrica es JSON-equivalente a la compartida al cerrar la enmienda. | Implementado |
+| RNF-005 | La resolución funciona en Windows PowerShell 5.1 y PowerShell 7 sin depender del directorio de trabajo. `-SoloExtraer` no lee la clave ni realiza peticiones externas, cualquiera que sea la fuente de la rúbrica. | Implementado |
+
+### Criterios de aceptación
+
+10. Con `SDD_HOME` absoluto apuntando a un directorio temporal que contiene `scripts/validate_sdd.py` y `rubrica/verificabilidad-rf.json`, la resolución usa esos archivos aunque existan `~/.sdd` y las copias locales; la evidencia muestra ambas rutas temporales elegidas. Con `SDD_HOME` relativo, termina con error de configuración antes de seleccionar un artefacto.
+11. Sin `SDD_HOME`, y con `~/.sdd/scripts/validate_sdd.py` y `~/.sdd/rubrica/verificabilidad-rf.json` existentes y la segunda conteniendo `rubrica_id=sdd-verificabilidad-rf-2026-09-20-v1`, la resolución usa esos archivos; `juzgar.ps1 -SoloExtraer` informa ese ID y la ruta compartida.
+12. Si faltan los artefactos compartidos, la resolución usa las copias locales. Si faltan también las copias locales, termina con error explícito que enumera todas las rutas comprobadas y no muestra errores incidentales de importación o `__main__`.
+13. Una prueba de contrato ejecuta la misma spec contra la rúbrica compartida y la copia local y obtiene la misma configuración normalizada: modelo, pregunta, niveles, vocabulario no vigente, `timeout_por_peticion_segundos=60` y umbrales `no_verificable=0.5`, `confianza_aviso=0.6`. Fixtures con ambos aliases iguales se aceptan; con aliases diferentes se rechazan nombrando el campo en conflicto.
+14. La invocación documentada del validador selecciona el archivo resuelto, termina con cero errores y cero advertencias sobre esta skill, y `scripts/validate_sdd.py` sigue existiendo como respaldo local.
+15. `python -X utf8 <skill-creator>/scripts/quick_validate.py <skill-dir>` termina con código 0. La suite offline identificada en `scripts/test_shared_contract.ps1` cubre: precedencia de `SDD_HOME`; rechazo de ruta relativa; uso de `~/.sdd`; directorios compartidos parciales para cada artefacto; respaldo local; ausencia total; aliases iguales y en conflicto; independencia del directorio de trabajo; ruta con acentos; y `-SoloExtraer` sin lectura de clave ni red. Termina con código 0 en Windows PowerShell 5.1 y PowerShell 7; si PowerShell 7 no está instalado, RNF-005 permanece `Parcial` y la enmienda no cierra.
+16. Sobre la spec enmendada, `juzgar.ps1 -SoloExtraer` detecta exactamente RF-001 a RF-010, juzga cero, envía cero y no reporta fallos. Este criterio sustituye al criterio 6 para ejecuciones posteriores a la aprobación de E-001-001; el resultado RF-001…RF-007 se conserva como evidencia histórica del cierre anterior.
+
+### Efecto sobre compromisos anteriores
+
+- Al aprobar E-001-001, **RNF-004 sustituye RNF-001** como línea base vigente de la copia local. RNF-001 y el criterio 9 conservan la evidencia de la rúbrica `sdd-verificabilidad-rf-2026-09-19-v1`, pero dejan de gobernar ejecuciones posteriores. La nueva línea base es el JSON compartido `sdd-verificabilidad-rf-2026-09-20-v1`, que también debe quedar reproducido en el respaldo local.
+- Al aprobar E-001-001, **el criterio 16 sustituye el criterio 6** para la cobertura vigente. El criterio 6 conserva el resultado exacto RF-001…RF-007 como evidencia histórica anterior a la enmienda.
+
+### Decisiones de la enmienda
+
+| ID | Decisión | Motivo y consecuencia |
+|---|---|---|
+| D-012 | Compartir contratos de veredicto y mantener local la fontanería de cada agente. | El validador y la rúbrica deben coincidir entre adaptadores; los flags y la degradación de `juzgar.ps1` pueden seguir siendo propios. |
+| D-013 | Migrar por preferencia con respaldo, no mediante `git mv`. | Preserva RNF-003, permite adopción gradual y evita que la ausencia temporal de `~/.sdd` rompa la skill. |
+| D-014 | Normalizar los dos esquemas de nombres en el borde de lectura. | Permite adoptar el JSON compartido sin hacer que una copia local anterior falle antes de actualizarse; la evidencia siempre conserva el ID y la ruta reales. |
+| D-015 | Rechazar `SDD_HOME` relativo. | Evita que la fuente de verdad cambie con el directorio de trabajo y vuelve observable un error de configuración. |
+| D-016 | La línea base compartida del 20-09 sustituye la copia calibrada anterior al aprobarse la enmienda. | Hace que todos los adaptadores comparen el mismo contrato sin borrar la evidencia histórica del 19-09. |
+
+### Riesgos de la enmienda
+
+| ID | Riesgo | Mitigación |
+|---|---|---|
+| R-004 | `SDD_HOME` apunta a un directorio incompleto y mezcla artefactos de fuentes distintas. | Resolver cada artefacto con la misma precedencia, informar su ruta elegida y probar directorios parciales explícitamente. |
+| R-005 | La compatibilidad con dos nombres de campo oculta una divergencia semántica. | Comparar el objeto normalizado completo y exigir igualdad de pregunta, niveles, vocabulario, modelo y umbrales. |
+| R-006 | La copia local queda obsoleta y cambia el resultado cuando se activa el respaldo. | Igualarla a la compartida al cerrar la enmienda y verificar ambas fuentes en la suite offline. |

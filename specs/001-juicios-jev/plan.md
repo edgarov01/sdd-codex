@@ -67,3 +67,56 @@ SKILL.md
 2. Corregir vocabulario y plantillas.
 3. Corregir la política del juez.
 4. Ejecutar validaciones, registrar evidencia y cerrar estados.
+
+## Enmienda E-001-001 — Plan de resolución compartida
+
+### Arquitectura
+
+```text
+resolver artefacto
+  1. %SDD_HOME%/<ruta relativa>
+  2. %USERPROFILE%/.sdd/<ruta relativa>
+  3. <skill-dir>/<respaldo local>
+  4. error con todas las rutas comprobadas
+```
+
+El validador y la rúbrica usan la misma precedencia, pero cada uno conserva su ruta relativa y respaldo. `juzgar.ps1` sigue siendo implementación local; solo cambia su lector de configuración.
+
+### Cambios por archivo
+
+| Área/archivo | Cambio | Cubre |
+|---|---|---|
+| `SKILL.md` | Sustituir la invocación fija del validador por la resolución compartida y documentar el respaldo. | RF-008, RNF-004, criterio 14 |
+| `scripts/juzgar.ps1` | Resolver la rúbrica, leer JSON puro o bloque JSON, normalizar campos y emitir la ruta usada. | RF-008 a RF-010, RNF-005, criterios 10 a 13 |
+| `references/juicios-typesafe.md` | Actualizar la copia local para que sea equivalente al contrato compartido y explicar su función de respaldo. | RNF-004, criterio 13 |
+| `references/jev-typesafe.md` | Documentar precedencia, fuente registrada y comandos offline. | RF-008, RF-010 |
+| `scripts/validate_sdd.py` | Conservar sin cambios como respaldo local. | RNF-004, criterio 14 |
+
+### Matriz de verificación
+
+| Requisito/criterio | Observación esperada | Método | Evidencia que se conservará |
+|---|---|---|---|
+| RF-008 / criterios 10–12 | Cada escenario elige la primera ruta existente y un fallo total enumera todas. | Directorios temporales controlados y ejecución del resolver. | Tabla de escenario, ruta elegida y código de salida. |
+| RF-009 / criterio 13 | JSON puro y bloque Markdown producen el mismo objeto normalizado. | Ejecutar `-SoloExtraer` contra ambas fuentes y comparar configuración. | IDs, campos normalizados y resultado de igualdad. |
+| RF-010 / criterios 10–11 | La salida contiene ruta e ID de la fuente real. | Inspección del JSON producido. | `rubrica_ruta` y `rubrica_id`. |
+| RNF-004 / criterio 14 | Los dos respaldos locales existen y el validador resuelto pasa en estricto. | Inventario, hash y ejecución. | Rutas, hashes y resumen del validador. |
+| RNF-004 / criterio 13 | La copia local y el JSON compartido contienen exactamente las mismas claves y valores antes de cualquier normalización del lector. | Parsear el bloque JSON local y el archivo compartido, y comparar recursivamente los objetos originales sin renombrar aliases. | Hashes, objetos originales y resultado de igualdad exacta. |
+| RNF-005 / criterio 15 | Ambas versiones de PowerShell extraen sin leer la clave ni usar red y quick_validate pasa. | `scripts/test_shared_contract.ps1`; inspección de que `-SoloExtraer` termina antes de la rama de clave; mock que falla si se invoca red o lectura de clave. | Versiones, casos ejecutados, códigos, orden de ramas y resultados resumidos. |
+| Criterio 16 | La cobertura vigente contiene RF-001…RF-010 y ningún ID adicional. | Ejecutar `-SoloExtraer` sobre la spec enmendada. | Listas `detectados`, `enviados`, `juzgados` y `fallidos`. |
+
+### Riesgos de ejecución
+
+| ID | Riesgo de ejecución | Mitigación o control | Condición observable |
+|---|---|---|---|
+| RE-004 | Una variable `SDD_HOME` vacía o relativa resuelve fuera del lugar esperado. | Tratar vacío como ausente; rechazar cualquier valor no absoluto antes de comprobar archivos. | El caso relativo falla sin seleccionar fuente y las rutas elegidas son absolutas. |
+| RE-005 | Windows PowerShell 5.1 interpreta de forma distinta JSON o rutas con caracteres no ASCII. | Leer configuración con UTF-8 explícito y probar una ruta temporal con acentos. | La extracción devuelve el mismo ID y umbrales en 5.1 y 7. |
+| RE-006 | Las pruebas alteran o eliminan el `~/.sdd` real. | Ejecutar los escenarios de `~/.sdd`, respaldo y ausencia total en procesos hijos con `HOME` y `USERPROFILE` aislados en directorios temporales; no mover ni renombrar el directorio real. | Los hashes de los artefactos reales no cambian tras la suite. |
+| RE-007 | Un directorio compartido parcial mezcla fuentes sin que la prueba lo detecte. | Incluir dos casos: solo validador compartido y solo rúbrica compartida; comprobar la ruta elegida de cada artefacto. | Cada caso selecciona por artefacto la primera ruta existente esperada. |
+
+### Orden de implementación
+
+1. Aprobar esta enmienda después de JEV aislado y conjunto.
+2. Implementar el resolver y el lector dual en `juzgar.ps1`.
+3. Actualizar prosa y copia local de la rúbrica; mantener el validador local.
+4. Crear y ejecutar `scripts/test_shared_contract.ps1` con todos los casos enumerados en el criterio 15, incluidas fuentes parciales y perfiles aislados.
+5. Ejecutar validadores, JEV de evidencia y actualizar estados.

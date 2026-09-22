@@ -21,7 +21,7 @@ JEV no aprueba alcance, no comprueba el código y no sustituye pruebas. Evalúa 
 
 El modelo comercial **Jev** de TypeSafe no equivale al protocolo **JEV** de esta skill. Puede aportar un cribado aislado y cuantitativo de requisitos funcionales, pero no evalúa RNF, criterios, coherencia conjunta, tareas ni evidencia, y no devuelve los veredictos ni reformulaciones del protocolo canónico.
 
-Usarlo solo cuando el usuario o el proyecto autorice enviar el texto de los RF al servicio externo y exista `TYPESAFE_API_KEY`. Leer [references/jev-typesafe.md](references/jev-typesafe.md) y ejecutar `scripts/juzgar.ps1 -Spec <ruta> -Online`; el modificador `-Online` expresa la autorización operativa y evita envíos accidentales. Usar `-SoloExtraer` para auditar cobertura sin red. La rúbrica ejecutable vive en [references/juicios-typesafe.md](references/juicios-typesafe.md).
+Usarlo solo cuando el usuario o el proyecto autorice enviar el texto de los RF al servicio externo y exista `TYPESAFE_API_KEY`. Leer [references/jev-typesafe.md](references/jev-typesafe.md) y ejecutar `scripts/juzgar.ps1 -Spec <ruta> -Online`; el modificador `-Online` expresa la autorización operativa y evita envíos accidentales. Usar `-SoloExtraer` para auditar cobertura sin red. La rúbrica se resuelve mediante `SDD_HOME → ~/.sdd →` copia local; [references/juicios-typesafe.md](references/juicios-typesafe.md) explica el contrato y conserva el respaldo.
 
 El orden es `cribado opcional → revisión de extracción y avisos → JEV semántico completo`. Dar al juez semántico el texto fuente sin las puntuaciones ni conclusiones del cribado para no sesgar su revisión; conciliar ambos resultados después. Un resultado no disponible, parcial o sin requisitos válidos no significa que la spec haya pasado y nunca elimina una puerta JEV. Registrar el cribado previo a la aprobación en los metadatos de `spec.md`, no en un `tasks.md` todavía inexistente.
 
@@ -176,13 +176,13 @@ No declarar el componente cerrado mientras queden criterios obligatorios pendien
 
 Antes del cierre, ejecutar la pasada de evidencia de JEV sobre la spec vigente y sus enmiendas. Un requisito obligatorio sin oráculo o sin evidencia correspondiente no puede quedar `Implementado`. En una spec aprobada, registrar el defecto como `H-NNN` y tramitar una enmienda en lugar de reescribir el requisito silenciosamente.
 
-Ejecutar, cuando exista Python:
+El validador es un contrato compartido entre adaptadores. Resolverlo mediante `SDD_HOME → ~/.sdd →` copia local y ejecutar, cuando exista Python:
 
 ```bash
-python <skill-dir>/scripts/validate_sdd.py <project-root>
+python <skill-dir>/scripts/run_validate_sdd.py <project-root>
 ```
 
-Usar `--strict` para convertir advertencias de trazabilidad en fallos. El validador es un apoyo estructural; no sustituye la revisión semántica.
+Usar `--strict` para convertir advertencias de trazabilidad en fallos. `run_validate_sdd.py --resolve-only` muestra la ruta seleccionada. Un `SDD_HOME` no vacío debe ser absoluto; si no aparece ningún validador, informar todas las rutas comprobadas. `scripts/validate_sdd.py` permanece como respaldo local. El validador es un apoyo estructural; no sustituye la revisión semántica.
 
 ## 7. Tramitar enmiendas e incidentes
 

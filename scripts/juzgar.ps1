@@ -23,6 +23,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ApiUri = 'https://api.typesafe.ai/v1/systemone'
+try {
+    # Windows PowerShell 5.1 usa una pagina de codigos heredada al redirigir
+    # stdout. El sobre JSON debe conservar rutas y requisitos UTF-8.
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+} catch {
+    # Algunos hosts no permiten cambiar la codificacion; el pipeline sigue
+    # funcionando y el consumidor podra decidir como decodificarlo.
+}
 
 function Escribir-Json($Objeto) {
     Write-Output ($Objeto | ConvertTo-Json -Depth 10)
@@ -48,6 +56,7 @@ function Salir-SinJuicio(
     $Avisos,
     $RubricaId,
     $ModeloSolicitado,
+    [string]$RubricaRuta,
     [string]$Estado = 'omitido',
     [int]$Codigo = 0
 ) {
@@ -58,6 +67,7 @@ function Salir-SinJuicio(
         completo           = $false
         motivo             = $Motivo
         rubrica_id         = $RubricaId
+        rubrica_ruta       = $RubricaRuta
         modelo_solicitado  = $ModeloSolicitado
         modelos_respuesta  = @()
         umbrales           = $null
@@ -74,56 +84,157 @@ function Es-Finito([double]$Valor) {
     return -not ([double]::IsNaN($Valor) -or [double]::IsInfinity($Valor))
 }
 
-if ([string]::IsNullOrWhiteSpace($Rubrica)) {
-    $directorioReferencias = Join-Path (Split-Path $PSScriptRoot -Parent) 'references'
-    $Rubrica = Join-Path $directorioReferencias 'juicios-typesafe.md'
+function Convertir-DecimalExacto($Valor, [string]$Campo) {
+    if ($null -eq $Valor -or $Valor -is [bool] -or ($Valor -is [string] -and [string]::IsNullOrWhiteSpace($Valor))) {
+        throw "$Campo no es numerico"
+    }
+    try {
+        return [Convert]::ToDecimal($Valor, [Globalization.CultureInfo]::InvariantCulture)
+    } catch {
+        throw "$Campo no es numerico"
+    }
+}
+
+function Es-RutaAbsolutaCompleta([string]$Ruta) {
+    if ([string]::IsNullOrWhiteSpace($Ruta)) { return $false }
+    # En Windows, IsPathRooted acepta C:relativa y \relativa. Ninguna es
+    # independiente del directorio o de la unidad actual.
+    return ($Ruta -match '^[A-Za-z]:[\\/]') -or ($Ruta -match '^[\\/]{2}[^\\/]+[\\/][^\\/]+')
+}
+
+function Resolver-Rubrica([string]$RutaExplicita) {
+    $candidatas = New-Object System.Collections.ArrayList
+
+    if (-not [string]::IsNullOrWhiteSpace($RutaExplicita)) {
+        if (-not (Es-RutaAbsolutaCompleta $RutaExplicita)) {
+            throw "La ruta explicita de -Rubrica debe ser absoluta: $RutaExplicita"
+        }
+        [void]$candidatas.Add([IO.Path]::GetFullPath($RutaExplicita))
+    } else {
+        $sddHome = [Environment]::GetEnvironmentVariable('SDD_HOME', 'Process')
+        if (-not [string]::IsNullOrWhiteSpace($sddHome)) {
+            if (-not (Es-RutaAbsolutaCompleta $sddHome)) {
+                throw "SDD_HOME debe ser una ruta absoluta: $sddHome"
+            }
+            $sddHomeAbsoluto = [IO.Path]::GetFullPath($sddHome)
+            [void]$candidatas.Add((Join-Path (Join-Path $sddHomeAbsoluto 'rubrica') 'verificabilidad-rf.json'))
+        }
+
+        $homeAbsoluto = [IO.Path]::GetFullPath($HOME)
+        [void]$candidatas.Add((Join-Path (Join-Path (Join-Path $homeAbsoluto '.sdd') 'rubrica') 'verificabilidad-rf.json'))
+
+        $directorioSkill = Split-Path $PSScriptRoot -Parent
+        [void]$candidatas.Add((Join-Path (Join-Path $directorioSkill 'references') 'juicios-typesafe.md'))
+    }
+
+    $vistas = @{}
+    $unicas = New-Object System.Collections.ArrayList
+    foreach ($candidata in $candidatas) {
+        $absoluta = [IO.Path]::GetFullPath([string]$candidata)
+        $claveRuta = $absoluta.ToLowerInvariant()
+        if (-not $vistas.ContainsKey($claveRuta)) {
+            $vistas[$claveRuta] = $true
+            [void]$unicas.Add($absoluta)
+        }
+    }
+
+    foreach ($candidata in $unicas) {
+        if (Test-Path -LiteralPath $candidata -PathType Leaf) {
+            return [pscustomobject]@{ Ruta = $candidata; Buscadas = @($unicas) }
+        }
+    }
+
+    $lista = (@($unicas) | ForEach-Object { "  - $_" }) -join [Environment]::NewLine
+    throw "No se encontro la rubrica de verificabilidad RF. Rutas comprobadas:$([Environment]::NewLine)$lista"
 }
 
 $cobertura = Nueva-Cobertura
 $avisos = New-Object System.Collections.ArrayList
 
-if (-not (Test-Path -LiteralPath $Rubrica -PathType Leaf)) {
-    Salir-SinJuicio "No se encuentra la rubrica en $Rubrica" $cobertura $avisos $null $null 'error' 2
-}
-
-$textoRubrica = Get-Content -LiteralPath $Rubrica -Raw -Encoding UTF8
-$bloquesJson = [regex]::Matches($textoRubrica, '(?s)```json\s*(\{.*?\})\s*```')
-if ($bloquesJson.Count -lt 1) {
-    Salir-SinJuicio "La rubrica no contiene un bloque JSON" $cobertura $avisos $null $null 'error' 2
+try {
+    $resolucionRubrica = Resolver-Rubrica $Rubrica
+    $Rubrica = $resolucionRubrica.Ruta
+} catch {
+    Salir-SinJuicio $_.Exception.Message $cobertura $avisos $null $null $null 'error' 2
 }
 
 try {
-    $cfg = $bloquesJson[$bloquesJson.Count - 1].Groups[1].Value | ConvertFrom-Json
+    $textoRubrica = Get-Content -LiteralPath $Rubrica -Raw -Encoding UTF8
+    if ($textoRubrica.TrimStart().StartsWith('{')) {
+        $cfg = $textoRubrica | ConvertFrom-Json
+    } else {
+        $bloquesJson = [regex]::Matches($textoRubrica, '(?s)```json\s*(\{.*?\})\s*```')
+        if ($bloquesJson.Count -lt 1) { throw 'no contiene JSON puro ni un bloque JSON' }
+        $cfg = $bloquesJson[$bloquesJson.Count - 1].Groups[1].Value | ConvertFrom-Json
+    }
 } catch {
-    Salir-SinJuicio "El bloque JSON de la rubrica no se puede interpretar" $cobertura $avisos $null $null 'error' 2
+    Salir-SinJuicio "La rubrica $Rubrica no se puede interpretar: $($_.Exception.Message)" $cobertura $avisos $null $null $Rubrica 'error' 2
 }
 
 foreach ($campo in @('rubrica_id', 'modelo', 'umbrales', 'pregunta')) {
     if ($null -eq $cfg.$campo) {
-        Salir-SinJuicio "La rubrica no define '$campo'" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+        Salir-SinJuicio "La rubrica no define '$campo'" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
     }
 }
 
 $nivelesEsperados = @($cfg.pregunta.niveles)
 if ($nivelesEsperados.Count -lt 2 -or $nivelesEsperados.Count -gt 10) {
-    Salir-SinJuicio "La rubrica debe contener entre 2 y 10 niveles" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+    Salir-SinJuicio "La rubrica debe contener entre 2 y 10 niveles" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+
+$tienePlazo = $cfg.PSObject.Properties.Name -contains 'plazo_segundos'
+$tieneTimeout = $cfg.PSObject.Properties.Name -contains 'timeout_por_peticion_segundos'
+try {
+    $valorPlazo = if ($tienePlazo) { Convertir-DecimalExacto $cfg.plazo_segundos 'plazo_segundos' } else { $null }
+    $valorTimeout = if ($tieneTimeout) { Convertir-DecimalExacto $cfg.timeout_por_peticion_segundos 'timeout_por_peticion_segundos' } else { $null }
+} catch {
+    Salir-SinJuicio "La rubrica contiene un plazo invalido: $($_.Exception.Message)" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+if ($tienePlazo -and $tieneTimeout -and $valorPlazo -ne $valorTimeout) {
+    Salir-SinJuicio "La rubrica define aliases en conflicto: plazo_segundos y timeout_por_peticion_segundos" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+$timeoutDecimal = if ($tienePlazo) { $valorPlazo } elseif ($tieneTimeout) { $valorTimeout } else { [decimal]60 }
+if ([decimal]::Truncate($timeoutDecimal) -ne $timeoutDecimal) {
+    Salir-SinJuicio "El plazo por peticion debe ser un numero entero" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+if ($timeoutDecimal -lt 1 -or $timeoutDecimal -gt 600) {
+    Salir-SinJuicio "El plazo por peticion debe estar entre 1 y 600 segundos" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+$timeoutConfigurado = [int]$timeoutDecimal
+
+$tieneConfianza = $cfg.umbrales.PSObject.Properties.Name -contains 'confianza'
+$tieneConfianzaAviso = $cfg.umbrales.PSObject.Properties.Name -contains 'confianza_aviso'
+try {
+    $valorConfianza = if ($tieneConfianza) { Convertir-DecimalExacto $cfg.umbrales.confianza 'umbrales.confianza' } else { $null }
+    $valorConfianzaAviso = if ($tieneConfianzaAviso) { Convertir-DecimalExacto $cfg.umbrales.confianza_aviso 'umbrales.confianza_aviso' } else { $null }
+} catch {
+    Salir-SinJuicio "La rubrica contiene un umbral de confianza invalido: $($_.Exception.Message)" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+if ($tieneConfianza -and $tieneConfianzaAviso -and $valorConfianza -ne $valorConfianzaAviso) {
+    Salir-SinJuicio "La rubrica define aliases en conflicto: umbrales.confianza y umbrales.confianza_aviso" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
+if (-not $tieneConfianza -and -not $tieneConfianzaAviso) {
+    Salir-SinJuicio "La rubrica no define umbrales.confianza ni umbrales.confianza_aviso" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
 }
 
 $timeout = if ($TimeoutPorPeticionSegundos -gt 0) {
     $TimeoutPorPeticionSegundos
-} elseif ($cfg.timeout_por_peticion_segundos) {
-    [int]$cfg.timeout_por_peticion_segundos
 } else {
-    60
+    $timeoutConfigurado
 }
 
-$umbralNoVerificable = [double]$cfg.umbrales.no_verificable
-$umbralConfianza = [double]$cfg.umbrales.confianza_aviso
+try {
+    $umbralNoVerificable = [double](Convertir-DecimalExacto $cfg.umbrales.no_verificable 'umbrales.no_verificable')
+    $umbralConfianzaDecimal = if ($tieneConfianza) { $valorConfianza } else { $valorConfianzaAviso }
+    $umbralConfianza = [double]$umbralConfianzaDecimal
+} catch {
+    Salir-SinJuicio "La rubrica contiene un umbral invalido: $($_.Exception.Message)" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
+}
 if (-not (Es-Finito $umbralNoVerificable) -or $umbralNoVerificable -lt 0 -or $umbralNoVerificable -gt 1) {
-    Salir-SinJuicio "El umbral no_verificable es invalido" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+    Salir-SinJuicio "El umbral no_verificable es invalido" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
 }
 if (-not (Es-Finito $umbralConfianza) -or $umbralConfianza -lt 0 -or $umbralConfianza -gt 1) {
-    Salir-SinJuicio "El umbral confianza_aviso es invalido" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+    Salir-SinJuicio "El umbral de confianza es invalido" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
 }
 
 $noVigente = @($cfg.no_vigente | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
@@ -133,8 +244,22 @@ $patronNoVigente = if ($noVigente.Count -gt 0) {
     $null
 }
 
+$configuracionNormalizada = [ordered]@{
+    modelo = [string]$cfg.modelo
+    timeout_por_peticion_segundos = $timeoutConfigurado
+    umbrales = [ordered]@{
+        no_verificable = $umbralNoVerificable
+        confianza_aviso = $umbralConfianza
+    }
+    no_vigente = @($noVigente)
+    pregunta = [ordered]@{
+        instrucciones = [string]$cfg.pregunta.instrucciones
+        niveles = @($nivelesEsperados)
+    }
+}
+
 if (-not (Test-Path -LiteralPath $Spec -PathType Leaf)) {
-    Salir-SinJuicio "No se encuentra la spec en $Spec" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+    Salir-SinJuicio "No se encuentra la spec en $Spec" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
 }
 
 $lineas = Get-Content -LiteralPath $Spec -Encoding UTF8
@@ -212,10 +337,10 @@ for ($i = 0; $i -lt $lineas.Count; $i++) {
 }
 
 if ($cobertura.detectados.Count -eq 0) {
-    Salir-SinJuicio "No se detectaron requisitos RF-NNN en tablas o listas canonicas" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+    Salir-SinJuicio "No se detectaron requisitos RF-NNN en tablas o listas canonicas" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
 }
 if ($requisitos.Count -eq 0) {
-    Salir-SinJuicio "No hay requisitos funcionales vigentes y validos para enviar" $cobertura $avisos $cfg.rubrica_id $cfg.modelo 'error' 2
+    Salir-SinJuicio "No hay requisitos funcionales vigentes y validos para enviar" $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica 'error' 2
 }
 
 if ($SoloExtraer) {
@@ -227,9 +352,11 @@ if ($SoloExtraer) {
         completo           = $extraccionCompleta
         motivo             = 'Solo se ejecuto la extraccion; no se hicieron peticiones'
         rubrica_id         = $cfg.rubrica_id
+        rubrica_ruta       = $Rubrica
         modelo_solicitado  = $cfg.modelo
         modelos_respuesta  = @()
         umbrales           = [ordered]@{ no_verificable = $umbralNoVerificable; confianza_aviso = $umbralConfianza }
+        configuracion_normalizada = $configuracionNormalizada
         cobertura          = $cobertura
         requisitos         = @($requisitos | ForEach-Object { [ordered]@{ id = $_.id; texto = $_.texto } })
         avisos             = @($avisos)
@@ -239,7 +366,7 @@ if ($SoloExtraer) {
 }
 
 if (-not $Online) {
-    Salir-SinJuicio 'Falta -Online; no se autorizo operativamente el envio a TypeSafe' $cobertura $avisos $cfg.rubrica_id $cfg.modelo
+    Salir-SinJuicio 'Falta -Online; no se autorizo operativamente el envio a TypeSafe' $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica
 }
 
 $clave = [Environment]::GetEnvironmentVariable('TYPESAFE_API_KEY', 'Process')
@@ -247,7 +374,7 @@ if ([string]::IsNullOrWhiteSpace($clave) -and $PermitirClaveUsuario) {
     try { $clave = [Environment]::GetEnvironmentVariable('TYPESAFE_API_KEY', 'User') } catch { $clave = $null }
 }
 if ([string]::IsNullOrWhiteSpace($clave)) {
-    Salir-SinJuicio 'No hay TYPESAFE_API_KEY disponible en el proceso; no se hizo ninguna peticion' $cobertura $avisos $cfg.rubrica_id $cfg.modelo
+    Salir-SinJuicio 'No hay TYPESAFE_API_KEY disponible en el proceso; no se hizo ninguna peticion' $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica
 }
 
 function Ocultar-Clave([string]$Texto) {
@@ -339,7 +466,7 @@ foreach ($requisito in $requisitos) {
 Remove-Variable clave -ErrorAction SilentlyContinue
 
 if ($resultados.Count -eq 0) {
-    Salir-SinJuicio 'No se obtuvo ningun juicio valido' $cobertura $avisos $cfg.rubrica_id $cfg.modelo
+    Salir-SinJuicio 'No se obtuvo ningun juicio valido' $cobertura $avisos $cfg.rubrica_id $cfg.modelo $Rubrica
 }
 
 $completo = ($cobertura.juzgados.Count -eq $requisitos.Count) -and ($cobertura.fallidos.Count -eq 0)
@@ -350,12 +477,14 @@ Escribir-Json ([ordered]@{
     completo           = $completo
     motivo             = if ($completo) { $null } else { 'Cribado parcial; revisar cobertura y avisos' }
     rubrica_id         = $cfg.rubrica_id
+    rubrica_ruta       = $Rubrica
     modelo_solicitado  = $cfg.modelo
     modelos_respuesta  = @($modelos)
     umbrales           = [ordered]@{
         no_verificable = $umbralNoVerificable
         confianza_aviso = $umbralConfianza
     }
+    configuracion_normalizada = $configuracionNormalizada
     cobertura          = $cobertura
     requisitos         = @($resultados)
     avisos             = @($avisos)

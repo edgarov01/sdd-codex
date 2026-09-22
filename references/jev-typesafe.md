@@ -4,7 +4,9 @@ TypeSafe Jev es un modelo System One que devuelve decisiones tipadas y distribuc
 
 ## Límite y autorización
 
-El script envía a `https://api.typesafe.ai/v1/systemone` el texto de cada RF vigente, uno por petición, junto con la rúbrica de [juicios-typesafe.md](juicios-typesafe.md). No envía la spec completa ni necesita escribir en el proyecto.
+El script envía a `https://api.typesafe.ai/v1/systemone` el texto de cada RF vigente, uno por petición, junto con la rúbrica resuelta. No envía la spec completa ni necesita escribir en el proyecto.
+
+La resolución por defecto comprueba, para la rúbrica, `<SDD_HOME>/rubrica/verificabilidad-rf.json`, `~/.sdd/rubrica/verificabilidad-rf.json` y el respaldo [juicios-typesafe.md](juicios-typesafe.md), en ese orden. `SDD_HOME` vacío se ignora y un valor relativo es un error. La salida identifica `rubrica_ruta` y `rubrica_id`.
 
 Ejecutarlo solo si el usuario o la política del proyecto permite transmitir esos textos a TypeSafe y existe `TYPESAFE_API_KEY` en el proceso. No enviar secretos, datos personales ni información contractual sensible sin autorización específica. La presencia de una clave no demuestra por sí sola autorización para transmitir el contenido actual; por eso el script exige `-Online`.
 
@@ -23,6 +25,8 @@ powershell -NoProfile -File <skill-dir>\scripts\juzgar.ps1 -Spec <ruta-al-spec.m
 ```
 
 Por defecto solo se lee la clave heredada por el proceso. Usar `-PermitirClaveUsuario` únicamente cuando se necesite leer deliberadamente la variable del perfil de Windows.
+
+`-Rubrica <ruta>` conserva una anulación explícita para pruebas o recuperación; esa ruta también queda registrada en la salida.
 
 El script:
 
@@ -44,6 +48,7 @@ Revisar primero `estado`, `disponible`, `completo` y `cobertura`.
 - `puntuacion`: media ponderada de los niveles. Es descriptiva y no decide.
 - `probabilidades`: dato de origen que permite auditar las cantidades derivadas.
 - `modelo_respuesta`: modelo informado por el servicio. Conservarlo en la evidencia porque un alias puede cambiar.
+- `rubrica_id` y `rubrica_ruta`: identidad y ubicación de la fuente realmente usada.
 
 Comparar los valores sin redondear; el script redondea solo al presentar. Una distribución inválida o incompleta se trata como fallo visible, nunca como resultado favorable.
 

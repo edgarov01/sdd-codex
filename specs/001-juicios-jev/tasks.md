@@ -84,3 +84,45 @@ Superada el 2026-09-20: 19 PASA, 0 REVISAR, 0 BLOQUEA. Instancia separada `gpt-6
 ## Backlog
 
 Ver `B-001` y `B-002` en `spec.md`.
+
+## Enmienda E-001-001 — Contrato compartido
+
+### Puerta JEV
+
+Superada el 2026-09-21. Pasadas aislada y conjunta: 12 PASA, 0 REVISAR, 0 BLOQUEA en cada una; matriz operativa sin bloqueos. Enmienda aprobada por el usuario de la sesión el 2026-09-21; implementación autorizada.
+
+| ID | Tarea | Cubre | Estado |
+|---|---|---|---|
+| T-010 | Ejecutar JEV aislado y conjunto de E-001-001; registrar modelo, invocación e independencia. | Puerta de enmienda | Implementado |
+| T-011 | Implementar resolución `SDD_HOME → ~/.sdd → local` y lectura dual de rúbrica en `juzgar.ps1`; emitir ruta e ID reales. | RF-008 a RF-010, criterios 10–13 | Implementado |
+| T-012 | Actualizar `SKILL.md`, `jev-typesafe.md` y la copia local de la rúbrica; conservar el validador local. | RNF-004, criterio 14 | Implementado |
+| T-013 | Crear y ejecutar `scripts/test_shared_contract.ps1` en PowerShell 5.1 y 7 con todos los casos del criterio 15; conservar por caso fuente esperada/real, resultado, código y prueba de que no se leyó clave ni se invocó red. | RNF-005, criterios 10–15 | Implementado |
+| T-014 | Ejecutar quick_validate, criterio 16, validador SDD resuelto y JEV de evidencia; resolver todo hallazgo y satisfacer cada fila de la matriz antes de actualizar estados e índice. | Todos | Implementado |
+
+### Evidencia JEV previa a aprobación — 2026-09-21
+
+- **Invocación:** `/root/jev_sdd_shared_contract`, reevaluación tras corregir línea base, cobertura, aliases y matriz.
+- **Modelo configurado:** `gpt-6-astra`.
+- **Independencia de instancia:** sí.
+- **Independencia de linaje:** no acreditada.
+- **Pasada aislada:** 12 PASA, 0 REVISAR, 0 BLOQUEA.
+- **Pasada conjunta:** 12 PASA, 0 REVISAR, 0 BLOQUEA.
+- **Puerta operativa:** superada después de exigir igualdad exacta de los objetos originales para RNF-004 y reservar la normalización de aliases para RF-009.
+- **Aprobación humana:** 2026-09-21 (usuario de la sesión).
+
+### Implementación, pruebas y cierre — 2026-09-21
+
+- **Construcción:** agente principal `/root`; **revisión independiente:** `/root/sdd_jev_constructor_review`. La revisión final terminó sin hallazgos bloqueantes ni revisables después de cubrir `SDD_HOME=~\relative`, aliases fraccionarios, sobre JSON, acta del validador y limpieza estricta de temporales.
+- `scripts/run_validate_sdd.py` y `scripts/juzgar.ps1` resuelven cada artefacto por `SDD_HOME → ~/.sdd → local`; `juzgar.ps1` conserva la ruta y el ID reales, lee JSON puro o el bloque Markdown y normaliza ambos esquemas de aliases.
+- `scripts/test_shared_contract.ps1` terminó con código 0 tanto invocado desde Windows PowerShell 5.1 como desde PowerShell 7. El acta `evidencia/contrato-compartido-2026-09-21.json` conserva 42 casos, versiones 5.1.26100.9444 y 7.6.5, fuentes esperadas/reales, códigos, mocks fail-fast de clave/red, objetos originales, configuraciones normalizadas, cobertura y hashes. SHA-256 del acta: `5736BD01663A8936E5B17AF6D0A5A4EBF7E0974A0DF0D6EA6933D1F6229E77A1`.
+- `quick_validate.py` → código 0, `Skill is valid!`; validador resuelto con `--strict` → código 0, `1 componentes, 0 errores, 0 advertencias`. Los validadores compartido y local conservan SHA-256 `5829132B9F840C56040713633F841E592202B8150CC674D8D9658A44BC914BA6`.
+- La rúbrica compartida tiene SHA-256 `2EAFB42AA44C43DA1C091A79E67D6FF714625AB089ADADB81AD9BFD9D0824288`; el respaldo Markdown, `4A514DFE0DBAFEF50569712FF61618F7985E22C5D00DEBC1F40BF1E9ECAF9797`. Sus objetos JSON originales son iguales antes de normalizar aliases.
+- Criterio 16: RF-001…RF-010 exactos; `enviados`, `juzgados` y `fallidos` vacíos; `completo=true`; ruta compartida e ID `sdd-verificabilidad-rf-2026-09-20-v1` preservados.
+
+### JEV de evidencia final
+
+- **Invocación:** `/root/jev_sdd_shared_contract`, revisión final de evidencia.
+- **Modelo configurado:** `gpt-6-astra`.
+- **Independencia de instancia:** sí.
+- **Independencia de linaje:** no.
+- **Resultado:** pasadas aislada, conjunta y de evidencia con 12 PASA, 0 REVISAR, 0 BLOQUEA; puertas operativa y de evidencia superadas. No quedaron hallazgos que impidan el cierre.
