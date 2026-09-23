@@ -34,6 +34,12 @@ function Run-Child([string]$Exe, [string]$Arguments, [hashtable]$Environment, [s
     $psi.UseShellExecute = $false
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
+    # Every child in this suite emits UTF-8 (Python runs with -X utf8 and
+    # juzgar.ps1 sets Console.OutputEncoding). Decode the redirected pipes
+    # explicitly so a launcher such as Git Bash cannot inject its code page.
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $psi.StandardOutputEncoding = $utf8NoBom
+    $psi.StandardErrorEncoding = $utf8NoBom
     $psi.CreateNoWindow = $true
     if ([string]::IsNullOrWhiteSpace($WorkingDirectory) -and -not [string]::IsNullOrWhiteSpace($script:foreignCwd)) {
         $WorkingDirectory = $script:foreignCwd
@@ -110,14 +116,54 @@ try {
     }
     $hashValidator = (Get-FileHash -Algorithm SHA256 -LiteralPath $validatorShared).Hash
     $hashRubric = (Get-FileHash -Algorithm SHA256 -LiteralPath $rubricShared).Hash
-    $engines = @(Get-Command powershell, pwsh -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -Unique)
-    Assert-Eq $engines.Count 2 'PowerShell 5.1 and 7 must be installed'
+    $motoresRequeridos = @(
+        [pscustomobject][ordered]@{ motor = 'Windows PowerShell 5.1'; comando = 'powershell' },
+        [pscustomobject][ordered]@{ motor = 'PowerShell 7'; comando = 'pwsh' }
+    )
+    $engines = New-Object System.Collections.ArrayList
     $versiones = New-Object System.Collections.ArrayList
-    foreach ($engine in $engines) {
-        $version = Run-Child $engine '-NoProfile -Command "$PSVersionTable.PSVersion.ToString()"' @{} $script:foreignCwd
-        Assert-Eq $version.Code 0 "read PowerShell version $engine"
-        [void]$versiones.Add([ordered]@{ ejecutable = $engine; version = $version.Out.Trim() })
+    $motoresCubiertos = New-Object System.Collections.ArrayList
+    $motoresSinCubrir = New-Object System.Collections.ArrayList
+    foreach ($requerido in $motoresRequeridos) {
+        $command = Get-Command $requerido.comando -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($null -eq $command) {
+            [void]$motoresSinCubrir.Add([ordered]@{
+                motor = $requerido.motor
+                comando = $requerido.comando
+                motivo = 'ejecutable no disponible'
+            })
+            continue
+        }
+        $engine = $command.Source
+        try {
+            $versionResult = Run-Child $engine '-NoProfile -Command "$PSVersionTable.PSVersion.ToString()"' @{} $script:foreignCwd
+            if ($versionResult.Code -ne 0) { throw "codigo $($versionResult.Code): $($versionResult.Err.Trim())" }
+            $versionText = $versionResult.Out.Trim()
+            $version = [version]$versionText
+            $compatible = if ($requerido.comando -eq 'powershell') {
+                $version.Major -eq 5 -and $version.Minor -eq 1
+            } else {
+                $version.Major -eq 7
+            }
+            if (-not $compatible) { throw "version incompatible $versionText" }
+        } catch {
+            [void]$motoresSinCubrir.Add([ordered]@{
+                motor = $requerido.motor
+                comando = $requerido.comando
+                motivo = $_.Exception.Message
+            })
+            continue
+        }
+        [void]$engines.Add($engine)
+        [void]$versiones.Add([ordered]@{ ejecutable = $engine; version = $versionText })
+        [void]$motoresCubiertos.Add([ordered]@{
+            motor = $requerido.motor
+            comando = $requerido.comando
+            ejecutable = $engine
+            version = $versionText
+        })
     }
+    Assert-True ($engines.Count -gt 0) 'no hay un motor PowerShell 5.1/7 compatible disponible'
 
     # The local fallback must be the exact shared object, before alias normalization.
     $sharedObject = Get-Content -Raw -Encoding UTF8 -LiteralPath $rubricShared | ConvertFrom-Json
@@ -328,9 +374,21 @@ try {
     $quick = Run-Child $python ('-X utf8 ' + (Quote $quickValidate) + ' ' + (Quote $skillRoot)) @{} $script:foreignCwd
     Assert-Eq $quick.Code 0 'quick_validate result'
     Assert-True (($quick.Out + $quick.Err) -match 'Skill is valid') 'quick_validate output'
+    $casosPlanificados = 42
+    $casosEjecutadosEsperados = 6 + (18 * $engines.Count)
+    Assert-Eq $evidencia.Count $casosEjecutadosEsperados 'all cases for every available engine'
+    if ($motoresSinCubrir.Count -eq 0) {
+        Assert-Eq $evidencia.Count $casosPlanificados 'complete two-engine case matrix'
+    }
     $acta = [ordered]@{
         fecha = (Get-Date).ToString('o')
         powershell = @($versiones)
+        cobertura_powershell = [ordered]@{
+            cubiertos = @($motoresCubiertos)
+            sin_cubrir = @($motoresSinCubrir)
+            casos_planificados = $casosPlanificados
+            casos_ejecutados = $evidencia.Count
+        }
         cwd = $script:foreignCwd
         casos = @($evidencia)
         artefactos = [ordered]@{

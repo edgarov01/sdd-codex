@@ -1,5 +1,5 @@
 ﻿{
-    "fecha":  "2026-09-21T20:15:56.4904941-05:00",
+    "fecha":  "2026-09-22T19:30:44.7966588-05:00",
     "powershell":  [
                        {
                            "ejecutable":  "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
@@ -10,7 +10,28 @@
                            "version":  "7.6.5"
                        }
                    ],
-    "cwd":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\cwd-ajeno",
+    "cobertura_powershell":  {
+                                 "cubiertos":  [
+                                                   {
+                                                       "motor":  "Windows PowerShell 5.1",
+                                                       "comando":  "powershell",
+                                                       "ejecutable":  "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                                       "version":  "5.1.26100.9444"
+                                                   },
+                                                   {
+                                                       "motor":  "PowerShell 7",
+                                                       "comando":  "pwsh",
+                                                       "ejecutable":  "C:\\Users\\edgar\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe",
+                                                       "version":  "7.6.5"
+                                                   }
+                                               ],
+                                 "sin_cubrir":  [
+
+                                                ],
+                                 "casos_planificados":  42,
+                                 "casos_ejecutados":  42
+                             },
+    "cwd":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\cwd-ajeno",
     "casos":  [
                   {
                       "escenario":  "validador-home-compartido",
@@ -48,8 +69,8 @@
                   {
                       "escenario":  "validador-sdd-home-completo-con-acento",
                       "motor":  "python",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\scripts\\validate_sdd.py",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\scripts\\validate_sdd.py",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\contrato-á\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\contrato-á\\scripts\\validate_sdd.py",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -59,8 +80,8 @@
                   {
                       "escenario":  "sdd-home-completo-con-acento",
                       "motor":  "powershell.exe",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\contrato-á\\rubrica\\verificabilidad-rf.json",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -70,8 +91,8 @@
                   {
                       "escenario":  "sdd-home-completo-con-acento",
                       "motor":  "pwsh.exe",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\contrato-á\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\contrato-á\\rubrica\\verificabilidad-rf.json",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -81,8 +102,8 @@
                   {
                       "escenario":  "validador-parcial-solo-validador",
                       "motor":  "python",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-validator\\scripts\\validate_sdd.py",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-validator\\scripts\\validate_sdd.py",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\only-validator\\scripts\\validate_sdd.py",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\only-validator\\scripts\\validate_sdd.py",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -125,8 +146,8 @@
                   {
                       "escenario":  "parcial-solo-rubrica",
                       "motor":  "powershell.exe",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\only-rubric\\rubrica\\verificabilidad-rf.json",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -136,8 +157,8 @@
                   {
                       "escenario":  "parcial-solo-rubrica",
                       "motor":  "pwsh.exe",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\only-rubric\\rubrica\\verificabilidad-rf.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\only-rubric\\rubrica\\verificabilidad-rf.json",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -301,8 +322,8 @@
                   {
                       "escenario":  "aliases-iguales",
                       "motor":  "powershell.exe",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\aliases-equal.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\aliases-equal.json",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -312,8 +333,8 @@
                   {
                       "escenario":  "aliases-iguales",
                       "motor":  "pwsh.exe",
-                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\aliases-equal.json",
+                      "fuente_esperada":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\aliases-equal.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\aliases-equal.json",
                       "resultado":  "PASA",
                       "codigo":  0,
                       "lectura_clave":  false,
@@ -324,7 +345,7 @@
                       "escenario":  "aliases-timeout-en-conflicto",
                       "motor":  "powershell.exe",
                       "fuente_esperada":  "error-de-colision",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-conflict.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\timeout-conflict.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -335,7 +356,7 @@
                       "escenario":  "aliases-timeout-en-conflicto",
                       "motor":  "pwsh.exe",
                       "fuente_esperada":  "error-de-colision",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-conflict.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\timeout-conflict.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -346,7 +367,7 @@
                       "escenario":  "aliases-timeout-fraccional",
                       "motor":  "powershell.exe",
                       "fuente_esperada":  "error-de-colision",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-fraction-conflict.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\timeout-fraction-conflict.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -357,7 +378,7 @@
                       "escenario":  "aliases-timeout-fraccional",
                       "motor":  "pwsh.exe",
                       "fuente_esperada":  "error-de-colision",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\timeout-fraction-conflict.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\timeout-fraction-conflict.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -368,7 +389,7 @@
                       "escenario":  "aliases-confianza-en-conflicto",
                       "motor":  "powershell.exe",
                       "fuente_esperada":  "error-de-colision",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\confidence-conflict.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\confidence-conflict.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -379,7 +400,7 @@
                       "escenario":  "aliases-confianza-en-conflicto",
                       "motor":  "pwsh.exe",
                       "fuente_esperada":  "error-de-colision",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\confidence-conflict.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\confidence-conflict.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -390,7 +411,7 @@
                       "escenario":  "alias-no-numerico",
                       "motor":  "powershell.exe",
                       "fuente_esperada":  "error-json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-number.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\bad-number.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -401,7 +422,7 @@
                       "escenario":  "alias-no-numerico",
                       "motor":  "pwsh.exe",
                       "fuente_esperada":  "error-json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-number.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\bad-number.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -412,7 +433,7 @@
                       "escenario":  "umbral-no-numerico",
                       "motor":  "powershell.exe",
                       "fuente_esperada":  "error-json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-threshold.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\bad-threshold.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,
@@ -423,7 +444,7 @@
                       "escenario":  "umbral-no-numerico",
                       "motor":  "pwsh.exe",
                       "fuente_esperada":  "error-json",
-                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-bd0e9e11427d46319481223d7041e0a9\\bad-threshold.json",
+                      "fuente_real":  "C:\\Users\\edgar\\AppData\\Local\\Temp\\sdd-contract-dc86796f96ff4dc29c050a8c7dd1dac5\\bad-threshold.json",
                       "resultado":  "PASA",
                       "codigo":  2,
                       "lectura_clave":  false,

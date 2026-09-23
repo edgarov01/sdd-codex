@@ -114,7 +114,7 @@ Superada el 2026-09-21. Pasadas aislada y conjunta: 12 PASA, 0 REVISAR, 0 BLOQUE
 
 - **Construcción:** agente principal `/root`; **revisión independiente:** `/root/sdd_jev_constructor_review`. La revisión final terminó sin hallazgos bloqueantes ni revisables después de cubrir `SDD_HOME=~\relative`, aliases fraccionarios, sobre JSON, acta del validador y limpieza estricta de temporales.
 - `scripts/run_validate_sdd.py` y `scripts/juzgar.ps1` resuelven cada artefacto por `SDD_HOME → ~/.sdd → local`; `juzgar.ps1` conserva la ruta y el ID reales, lee JSON puro o el bloque Markdown y normaliza ambos esquemas de aliases.
-- `scripts/test_shared_contract.ps1` terminó con código 0 tanto invocado desde Windows PowerShell 5.1 como desde PowerShell 7. El acta `evidencia/contrato-compartido-2026-09-21.json` conserva 42 casos, versiones 5.1.26100.9444 y 7.6.5, fuentes esperadas/reales, códigos, mocks fail-fast de clave/red, objetos originales, configuraciones normalizadas, cobertura y hashes. SHA-256 del acta: `5736BD01663A8936E5B17AF6D0A5A4EBF7E0974A0DF0D6EA6933D1F6229E77A1`.
+- `scripts/test_shared_contract.ps1` terminó con código 0 tanto invocado desde Windows PowerShell 5.1 como desde PowerShell 7. El acta `evidencia/contrato-compartido-2026-09-21.json` conserva 42 casos, versiones 5.1.26100.9444 y 7.6.5, fuentes esperadas/reales, códigos, mocks fail-fast de clave/red, objetos originales, configuraciones normalizadas, cobertura y hashes. SHA-256 vigente del acta: `9A786ED77D1A984A7BBDB5015D108F4AE1B3C2D265F36F47BC8DD396B71C24D4`.
 - `quick_validate.py` → código 0, `Skill is valid!`; validador resuelto con `--strict` → código 0, `1 componentes, 0 errores, 0 advertencias`. Los validadores compartido y local conservan SHA-256 `5829132B9F840C56040713633F841E592202B8150CC674D8D9658A44BC914BA6`.
 - La rúbrica compartida tiene SHA-256 `2EAFB42AA44C43DA1C091A79E67D6FF714625AB089ADADB81AD9BFD9D0824288`; el respaldo Markdown, `4A514DFE0DBAFEF50569712FF61618F7985E22C5D00DEBC1F40BF1E9ECAF9797`. Sus objetos JSON originales son iguales antes de normalizar aliases.
 - Criterio 16: RF-001…RF-010 exactos; `enviados`, `juzgados` y `fallidos` vacíos; `completo=true`; ruta compartida e ID `sdd-verificabilidad-rf-2026-09-20-v1` preservados.
@@ -126,3 +126,11 @@ Superada el 2026-09-21. Pasadas aislada y conjunta: 12 PASA, 0 REVISAR, 0 BLOQUE
 - **Independencia de instancia:** sí.
 - **Independencia de linaje:** no.
 - **Resultado:** pasadas aislada, conjunta y de evidencia con 12 PASA, 0 REVISAR, 0 BLOQUEA; puertas operativa y de evidencia superadas. No quedaron hallazgos que impidan el cierre.
+
+### Corrección de reproducibilidad de T-013 — 2026-09-22
+
+- **Construcción:** `/root/sdd_jev_constructor_review` en rol Sol, limitado a `scripts/test_shared_contract.ps1`; **revisión y evidencia:** `/root`. No se modificaron `juzgar.ps1`, `run_validate_sdd.py` ni la spec.
+- El arnés decodifica explícitamente como UTF-8 las tuberías redirigidas de los procesos hijos. El comando `cd ~/.codex/skills/sdd && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_shared_contract.ps1`, ejecutado desde Git Bash, terminó con código 0; los tres casos cuya fuente contiene `contrato-á` conservaron `á` tanto en el valor esperado como en el real.
+- La suite detecta Windows PowerShell 5.1 y PowerShell 7 por separado. Ejecuta `6 + 18 × motores disponibles` casos y el acta declara motores cubiertos, motores sin cubrir, 42 casos planificados y casos efectivamente ejecutados. Con ambos motores ejecutó 42 de 42; al ocultar `pwsh` ejecutó 24 de 42, terminó con código 0 y registró PowerShell 7 como `sin_cubrir`.
+- El acta fue regenerada desde Git Bash con 42 casos ejecutados, ambos motores cubiertos y SHA-256 `9A786ED77D1A984A7BBDB5015D108F4AE1B3C2D265F36F47BC8DD396B71C24D4`.
+- **JEV de evidencia:** `/root/jev_sdd_shared_contract`, modelo configurado `gpt-6-astra`, independencia de instancia: sí, independencia de linaje: no; 4 PASA, 0 REVISAR, 0 BLOQUEA para codificación, denominador de motores, reproducción Git Bash y preservación de los scripts operativos.
