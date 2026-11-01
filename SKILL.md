@@ -25,33 +25,33 @@ Usarlo solo cuando el usuario o el proyecto autorice enviar el texto de los RF a
 
 El orden es `cribado opcional → revisión de extracción y avisos → JEV semántico completo`. Dar al juez semántico el texto fuente sin las puntuaciones ni conclusiones del cribado para no sesgar su revisión; conciliar ambos resultados después. Un resultado no disponible, parcial o sin requisitos válidos no significa que la spec haya pasado y nunca elimina una puerta JEV. Registrar el cribado previo a la aprobación en los metadatos de `spec.md`, no en un `tasks.md` todavía inexistente.
 
-## Roles de modelos: Astra arquitecto y Sol constructor
+## Roles de modelos: solo Sol, nunca Astra
 
-Aplicar esta distribucion a partir de ahora en los proyectos que usen SDD, salvo instruccion explicita posterior del usuario.
+**Regla del usuario (2026-10-31): nunca usar `gpt-6-astra`**, en ningun papel: ni arquitecto, ni revisor, ni constructor, ni juez JEV, ni subagente. Por ahora solo `gpt-6.1-sol`: esfuerzo `medium` para programar y `high` para las revisiones adversariales. Si un encargo, una herramienta o un selector propone Astra (o "Default", que puede elegirlo), usar `gpt-6.1-sol` y decirlo en el resultado. Las menciones a Astra en `specs/001-juicios-jev/` son historia y no se aplican.
 
 | Rol | Modelo | Responsabilidad |
 |---|---|---|
-| Arquitecto | Astra (`gpt-6-astra`) | Analizar el problema; mantener constitucion y spec; despues de la aprobacion, definir arquitectura, interfaces, plan y tareas; revisar cambios y evidencia; decidir el cierre tecnico. |
-| Constructor | GPT-5.6 Sol (`gpt-5.6-sol`) | Implementar las tareas definidas, escribir y ejecutar las pruebas pertinentes, corregir hallazgos y registrar evidencia de construccion en tasks.md. |
-| Juez JEV | Preferentemente otra instancia de un linaje distinto; si no está disponible, otra instancia de Astra (`gpt-6-astra`) | Evaluar verificabilidad sin recibir la solución preferida ni las conclusiones del autor; devolver puntuación, confianza, veredicto y reformulación mínima; registrar modelo configurado, referencia de invocación, independencia de instancia e independencia de linaje. |
+| Arquitecto y revisor | Sol (`gpt-6.1-sol`), esfuerzo `high` | Analizar el problema; mantener constitucion y spec; despues de la aprobacion, definir arquitectura, interfaces, plan y tareas; revisar cambios y evidencia (revision adversarial); decidir el cierre tecnico. |
+| Constructor | Sol (`gpt-6.1-sol`), esfuerzo `medium` | Implementar las tareas definidas, escribir y ejecutar las pruebas pertinentes, corregir hallazgos y registrar evidencia de construccion en tasks.md. |
+| Juez JEV | Preferentemente un linaje distinto; si no esta disponible, otra instancia de Sol (`gpt-6.1-sol`, `high`) | Evaluar verificabilidad sin recibir la solucion preferida ni las conclusiones del autor; devolver puntuacion, confianza, veredicto y reformulacion minima; registrar modelo configurado, referencia de invocacion, independencia de instancia e independencia de linaje. |
 
 ### Coordinacion y entrega
 
-1. Astra prepara la especificacion. La aprobacion del alcance corresponde al usuario: una revision de Astra no la sustituye. Conservar cualquier aprobacion explicita ya recibida; no pedirla otra vez por cambiar de modelo.
-2. Con la spec aprobada, Astra prepara plan y tareas. Entrega a Sol el componente, los RF/RNF y T-NNN asignados, archivos que puede editar, interfaces, restricciones y criterios de verificacion.
-3. Sol construye dentro de ese alcance y devuelve archivos cambiados, tareas atendidas, comandos/resultados de pruebas, diferencias y bloqueos. No cambia requisitos ni decisiones arquitectonicas materiales por su cuenta: presenta el hallazgo a Astra. Una ampliacion de alcance sigue la puerta humana de enmiendas.
-4. Astra revisa codigo contra spec y evidencia. Devuelve hallazgos concretos a Sol para corregir; cierra solo cuando estan cubiertos los criterios obligatorios. Sol actualiza la evidencia de sus tareas; Astra mantiene el estado global coherente con la revision.
+1. El arquitecto prepara la especificacion. La aprobacion del alcance corresponde al usuario: una revision del modelo no la sustituye. Conservar cualquier aprobacion explicita ya recibida; no pedirla otra vez por cambiar de modelo.
+2. Con la spec aprobada, el arquitecto prepara plan y tareas. Entrega al constructor el componente, los RF/RNF y T-NNN asignados, archivos que puede editar, interfaces, restricciones y criterios de verificacion.
+3. El constructor construye dentro de ese alcance y devuelve archivos cambiados, tareas atendidas, comandos/resultados de pruebas, diferencias y bloqueos. No cambia requisitos ni decisiones arquitectonicas materiales por su cuenta: presenta el hallazgo al arquitecto. Una ampliacion de alcance sigue la puerta humana de enmiendas.
+4. El revisor revisa codigo contra spec y evidencia. Devuelve hallazgos concretos al constructor para corregir; cierra solo cuando estan cubiertos los criterios obligatorios. El constructor actualiza la evidencia de sus tareas; el arquitecto mantiene el estado global coherente con la revision.
 5. Evitar ediciones simultaneas del mismo archivo. Antes de cada delegacion, asignar un propietario de los archivos compartidos, incluidos spec.md, plan.md y tasks.md. El arquitecto puede revisar dependencias o preparar aceptacion mientras el constructor trabaja en archivos separados.
 
 ### Seleccion efectiva del modelo
 
-Esta skill solicita expresamente delegación entre arquitecto y constructor cuando las herramientas disponibles lo permitan. Usar subagentes para trabajo acotado dentro de la tarea actual; no crear nuevas tareas visibles al usuario salvo que este las solicite.
+Esta skill permite delegar entre arquitecto y constructor cuando las herramientas disponibles lo permitan. Usar subagentes para trabajo acotado dentro de la tarea actual; no crear nuevas tareas visibles al usuario salvo que este las solicite.
 
-La skill no cambia el modelo de una conversacion ya iniciada. Si el modelo actual corresponde a uno de los roles, puede ejercerlo directamente y delegar el complementario. Si el modelo actual es distinto o no se puede identificar, no afirmar que es Astra o Sol; coordinar los roles mediante seleccion explicita cuando sea posible.
+La skill no cambia el modelo de una conversacion ya iniciada. Si el modelo actual no es `gpt-6.1-sol` o no se puede identificar, no afirmar que es Sol; coordinar los roles mediante seleccion explicita cuando sea posible.
 
-En entornos con `collaboration.spawn_agent`, seleccionar `model: "gpt-6-astra"` o `model: "gpt-5.6-sol"` según el rol de arquitectura o construcción y usar `fork_turns: "none"` con un encargo autosuficiente, o una cantidad acotada compatible con el selector de modelo. Delegar solo subtareas concretas y compatibles con las restricciones de la herramienta. No sustituir el modelo por otro solo para aparentar que se cumple el reparto.
+En entornos con `collaboration.spawn_agent`, seleccionar siempre `model: "gpt-6.1-sol"` (nunca `gpt-6-astra` ni el modelo por defecto), con el esfuerzo del rol, y usar `fork_turns: "none"` con un encargo autosuficiente, o una cantidad acotada compatible con el selector de modelo. Delegar solo subtareas concretas y compatibles con las restricciones de la herramienta. Si no se puede elegir `gpt-6.1-sol`, no delegar: hacer la subtarea en la conversacion actual y declararlo.
 
-Para el juez JEV, usar siempre una instancia distinta del autor cuando exista esa capacidad. Si el inventario de herramientas ofrece un modelo de una familia o proveedor distinto capaz de cumplir el contrato de [references/jev.md](references/jev.md), preferirlo para añadir diversidad de errores. Si no existe, usar otra instancia de Astra. Si tampoco existe otra instancia, ejecutar la pasada separada prevista por JEV y declarar la limitación. Registrar el modelo configurado, la referencia a la invocación y por separado si hubo independencia de instancia y de linaje.
+Para el juez JEV, usar siempre una instancia distinta del autor cuando exista esa capacidad. Si el inventario de herramientas ofrece un modelo de una familia o proveedor distinto capaz de cumplir el contrato de [references/jev.md](references/jev.md), preferirlo para añadir diversidad de errores. Si no existe, usar otra instancia de `gpt-6.1-sol`. Si tampoco existe otra instancia, ejecutar la pasada separada prevista por JEV y declarar la limitación. Registrar el modelo configurado, la referencia a la invocación y por separado si hubo independencia de instancia y de linaje.
 
 Si el entorno no ofrece uno de los modelos o no permite seleccionarlo, explicar la limitacion y continuar el trabajo que si pueda realizarse en el rol disponible. Pedir una decision al usuario solo si la ausencia impide el siguiente paso requerido. No cambiar configuraciones globales ni instalar herramientas para forzar esta distribucion.
 
